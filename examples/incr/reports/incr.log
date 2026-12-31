@@ -1,0 +1,38 @@
+PASS 12.93s 2026-12-31T16:58:10+08:00 e25219f237bcb1a10e0c415ed21b8ae56f5f909d515d751e0807fc089629c151
+clightgen -normalize -short-idents -Iannotated_C/src/include annotated_C/src/incr.c
+Clight 与终检文件均与重新生成的内容一致
+rocq compile incr_clight.vo
+File "./incr_clight.v", line 1, characters 5-8:
+Warning: "From Coq" has been replaced by "From Stdlib".
+[deprecated-from-Coq,deprecated-since-9.0,deprecated,default]
+rocq compile incr_goal.vo
+File "./incr_goal.v", line 1, characters 0-35:
+Warning: Hint Db norm already exists and is discriminated.
+[mismatched-hint-db,automation,default]
+rocq compile incr_proof_auto.vo
+File "./incr_proof_auto.v", line 1, characters 0-36:
+Warning: Hint Db norm already exists and is discriminated.
+[mismatched-hint-db,automation,default]
+rocq compile incr_proof_manual.vo
+File "./incr_proof_manual.v", line 1, characters 0-52:
+Warning: Hint Db norm already exists and is discriminated.
+[mismatched-hint-db,automation,default]
+rocq compile incr_goal_check.vo
+File "./incr_goal_check.v", line 2, characters 0-54:
+Warning: Hint Db norm already exists and is discriminated.
+[mismatched-hint-db,automation,default]
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+prop_ext : ClassicalFacts.prop_extensionality
+functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Ensembles.Extensionality_Ensembles :
+  forall (U : Type) (A B : Ensembles.Ensemble U),
+  Ensembles.Same_set A B -> A = B
+check PASS  incr

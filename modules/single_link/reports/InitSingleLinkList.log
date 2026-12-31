@@ -1,0 +1,38 @@
+PASS 11.83s 2026-12-31T16:55:41+08:00 11a130e1b2ba7dd8a53d81eafb77d2db44714b2f5bd47878675a15a09c14a46a
+clightgen -normalize -short-idents -Iannotated_C/src/include annotated_C/src/InitSingleLinkList.c
+Clight 与终检文件均与重新生成的内容一致
+rocq compile InitSingleLinkList_clight.vo
+File "./InitSingleLinkList_clight.v", line 1, characters 5-8:
+Warning: "From Coq" has been replaced by "From Stdlib".
+[deprecated-from-Coq,deprecated-since-9.0,deprecated,default]
+rocq compile sll.vo
+File "./sll.v", line 1, characters 0-35:
+Warning: Hint Db norm already exists and is discriminated.
+[mismatched-hint-db,automation,default]
+rocq compile InitSingleLinkList_goal.vo
+File "./InitSingleLinkList_goal.v", line 1, characters 0-30:
+Warning: Hint Db norm already exists and is discriminated.
+[mismatched-hint-db,automation,default]
+rocq compile InitSingleLinkList_proof_manual.vo
+File "./InitSingleLinkList_proof_manual.v", line 1, characters 0-50:
+Warning: Hint Db norm already exists and is discriminated.
+[mismatched-hint-db,automation,default]
+rocq compile InitSingleLinkList_goal_check.vo
+File "./InitSingleLinkList_goal_check.v", line 2, characters 0-82:
+Warning: Hint Db norm already exists and is discriminated.
+[mismatched-hint-db,automation,default]
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+prop_ext : ClassicalFacts.prop_extensionality
+functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Ensembles.Extensionality_Ensembles :
+  forall (U : Type) (A B : Ensembles.Ensemble U),
+  Ensembles.Same_set A B -> A = B
+check PASS  InitSingleLinkList

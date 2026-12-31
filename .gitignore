@@ -1,0 +1,10 @@
+.tools/
+.DS_Store
+*.vo
+*.vok
+*.vos
+*.glob
+.*.aux
+.*.cache
+__pycache__/
+.build/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "VST C 验证"
+  short_description: "编排 C 函数的规格设计、验证条件分析、证明和终检，生成详细报告"
+  default_prompt: "用 $vst-verify 验证指定 C 函数，完成四个阶段并给出证明范围和详细报告。"
